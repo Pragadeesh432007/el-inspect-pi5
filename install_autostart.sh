@@ -32,6 +32,7 @@ Wants=network-online.target
 User=$USER
 WorkingDirectory=$APPDIR
 ExecStart=$PY pvel_app.py --app --serve 8000 --smooth 3
+# (--smooth now applies to the live camera only; demo cells and uploads are never averaged)
 Restart=always
 RestartSec=5
 

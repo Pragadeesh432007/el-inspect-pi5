@@ -4,7 +4,7 @@
     python pvel_app.py --image cell.jpg             # one image or a folder of images
     python pvel_app.py --camera --serve 8000        # live Pi camera; dashboard at http://<pi>.local:8000
     --model pvel_fp32.onnx   compare with the FP32 model (default: pvel_int8.onnx)
-    --smooth 3               average the probabilities over the last 3 frames (steadier live view)
+    --smooth 3               live camera only: average the last 3 frames of the same cell (steadier view)
     --interval 0             run as fast as possible (measures pipeline throughput)
 
 Two pipelines (documented separately in the report):
@@ -540,7 +540,7 @@ def main():
     ap.add_argument("--interval", type=float, default=2.0, help="seconds between camera/demo frames")
     ap.add_argument("--serve", type=int, default=0, help="port for the browser dashboard")
     ap.add_argument("--n", type=int, default=0, help="stop after N frames (0 = run until Ctrl+C)")
-    ap.add_argument("--smooth", type=int, default=1, help="average probabilities over the last N frames")
+    ap.add_argument("--smooth", type=int, default=1, help="live camera only: average probabilities over the last N frames")
     ap.add_argument("--save-report", action="store_true", help="write report.png / report.json for every frame")
     ap.add_argument("--llama-dir", default="~/executorch-deployment",
                     help="folder with llama_main, libllama_runner.so, the .pte and tokenizer.model")
@@ -593,9 +593,14 @@ def main():
 
     def handle(cell, source, note="", truth=None, pre_ms=0.0):
         probs, ms = infer(sess, cell, classes)
-        recent.append(probs)
-        if len(recent) > 1:                                # temporal smoothing
-            probs = {k: float(np.mean([r[k] for r in recent])) for k in probs}
+        # Temporal smoothing only makes sense for consecutive frames of the SAME cell (live camera).
+        # Phase 1 bug: it also averaged different demo cells / uploads (64% vs 95% agreement on 300 cells).
+        if source == "Pi camera":
+            recent.append(probs)
+            if len(recent) > 1:
+                probs = {k: float(np.mean([r[k] for r in recent])) for k in probs}
+        else:
+            recent.clear()                                 # never carry scores across different cells
         rep = health_report(probs, thr, classes)
         counter[0] += 1
         rid, now = f"INS-{counter[0]:04d}", time.time()

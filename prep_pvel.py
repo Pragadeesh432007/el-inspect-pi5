@@ -158,15 +158,17 @@ def main():
         for p in timgs:
             x = index.get(p.stem)
             if x is None:
-                noxml += 1
-                y = zero.copy()                 # no annotation file = defect-free
-            else:
-                y, _ = read_xml(x)
+                noxml += 1                      # official test split is all defective: an image with no
+                continue                        # xml is a missing label, NOT a good cell -> skip it
+            y, _ = read_xml(x)
+            if y.sum() == 0:
+                noxml += 1                      # xml present but no known class -> skip as well
+                continue
             files.append(p); labels.append(y)
         tg = spare_goods[:a.test_good]
         files += tg; labels += [zero.copy() for _ in tg]
         print(f"test: + {len(tg)} defect-free cells from the unused part of othertypes/good")
-        print(f"test: {noxml} of {len(timgs)} sampled images had no xml (treated as defect-free)")
+        print(f"test: {noxml} of {len(timgs)} sampled images skipped (no xml / no known class)")
         save_split(out, "test", files, a.size, labels, report)
         report["test_no_xml"] = noxml
 

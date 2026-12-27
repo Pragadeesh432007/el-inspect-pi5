@@ -1,6 +1,6 @@
 # Results summary (real measured numbers) - PVEL-AD EL inspection on Raspberry Pi 5
 
-Status: 20 Nov 2026, 21:00. All numbers below were measured by us. Items marked TODO are not measured yet.
+Status: Phase 1 numbers measured 20-23 Nov 2026; corrections added 27 Dec 2026 (see the last sections). All numbers were measured by us. Items marked TODO are not measured yet.
 
 ## Dataset (PVEL-AD, EL2021) and splits
 - 36,543 images total: trainval 4,500 labelled defective; test 19,150 (all defective, labels from test_annotation); good 11,353; "meterial" 1,540 (not used).
@@ -48,7 +48,7 @@ Weakest: crack (F1 0.52; validation F1 was 0.76, so it generalises poorly) and t
 | thick_line | 0.719 | 0.702 |
 | short_circuit | 0.930 | 0.881 |
 | dislocation | 0.954 | 0.986 |
-INT8 matches FP32 on the headline defective-vs-good decision but is weaker on the hard classes (crack most). The INT8 model's scores are slightly shifted, so INT8 needs its own thresholds: with the FP32 thresholds, black_core recall was only 0.29 on a 300-cell sample; with INT8-specific thresholds tuned on validation it was 0.91.
+INT8 matches FP32 on the headline defective-vs-good decision but is clearly weaker on the hard classes: crack recall 48.7% -> 36.5% (95% CI 44.3-53.1 vs 32.3-40.8) and thick_line recall 78.2% -> 65.0% (72.8-82.8 vs 59.0-70.6). The intervals do not overlap, so this is a real loss, not noise. The INT8 model's scores are slightly shifted, so INT8 needs its own thresholds: with the FP32 thresholds, black_core recall was only 0.29 on a 300-cell sample; with INT8-specific thresholds tuned on validation it was 0.91.
 
 ## Edge optimisation: ONNX and INT8
 - Exported to ONNX (opset 17), input 1x1x384x384.
@@ -75,7 +75,39 @@ The 300-image sample accuracy (97.0% / 95.0%) differs from the 5,500-image figur
 ## Hardware
 Raspberry Pi 5 Model B Rev 1.1, 4 GB RAM, Debian (kernel 6.18, aarch64), Python 3.13. Camera: Raspberry Pi Camera Module 3 (imx708), standard (not NoIR), so it cannot capture real EL.
 
+## Confidence intervals and balanced accuracy (added 27 Dec 2026, from the counts above)
+| Defective vs good (5,500 test cells) | FP32 | INT8 |
+|---|---|---|
+| Accuracy, Wilson 95% CI | 93.1% (92.4-93.8) | 93.2% (92.5-93.9) |
+| Balanced accuracy | 94.0% | 93.5% |
+| Recall (defective caught), CI | 92.0% (91.2-92.8) | 92.9% (92.0-93.6) |
+| False-alarm rate, CI | 4.0% (3.1-5.1) | 5.9% (4.8-7.2) |
+| Black-core recall, CI | 90.8% (88.6-92.6) | 89.8% (87.5-91.7) |
+
+## Corrections to Phase 1 (27 Dec 2026)
+1. `--smooth 3` averaged scores across different cells in demo/upload mode. App-order replay on the 300 bundled cells: 61-64% agreement with the bug, 95.3% after the fix (INT8; 145/150 caught, 9/150 false alarms; 10 on the PC run with an older ONNX Runtime). Evaluation-script tables were not affected. The dashboard "agrees with truth" counter from Phase 1 must not be quoted.
+2. The tables score the DEFECTIVE output only; the app decides "defective" if the DEFECTIVE output or any defect-type output fires. Full test split (5,500): INT8 app rule 93.2%, 98 false alarms, 274 missed (head only: 88 / 285); FP32 app rule 93.4%, 91 false alarms, 273 missed (head only: 60 / 318). Quote the app-rule figures when describing the app.
+3. `prep_pvel.py` labelled an official test image without XML as good; now skipped. Phase 1 split unaffected (0 such images).
+4. Source-shortcut check: good and defective cells come from different folders. A logistic regression on image statistics (brightness percentiles, noise, sharpness, JPEG blockiness) separates good from finger-only cells with AUC 0.56 on the 300 bundled cells and 0.63 on 3,000 test cells (chance = 0.5, concern above about 0.7): no strong shortcut found.
+5. Short-circuit cells are almost completely dark in EL (mean pixel value 0-4 of 255 on the sample), so recall 1.0 for that class reflects an easy class, not a perfect model.
+6. Overlap between test and train/val (`confirm_twins.py`, 27 Dec 2026): 159 of 5,500 test cells (2.9%; 158 defective, 1 good) are near-exact copies of a train/val image, and the model gets all of them right. About half of the test cells (2,673 with visible grain) share the crystal grain pattern of a train/val cell but have different finger lines, smudges and often labels: most likely different cells from neighbouring wafers of one silicon block (our interpretation; the dataset does not state it). INT8 accuracy is 92.5% on matched cells and 93.9% on the rest, so there is no sign of inflation, but the defect mixes differ. 222 near-blank cells could not be judged.
+
+## Test results without copies (5,341 cells = 1,499 good + 3,842 defective)
+Quote these as the main accuracy figures.
+| | FP32 | INT8 |
+|---|---|---|
+| Accuracy (95% CI) | 92.9% (92.2-93.6) | 93.0% (92.3-93.7) |
+| Balanced accuracy | 93.9% | 93.4% |
+| False alarms | 60 = 4.0% (3.1-5.1) | 88 = 5.9% (4.8-7.2) |
+| Missed defective | 318 = 8.3% (7.4-9.2) | 285 = 7.4% (6.6-8.3) |
+| Crack recall (474 cells) | 47.7% (43.2-52.2) | 35.0% (30.9-39.4) |
+| Thick-line recall (253 cells) | 78.7% (73.2-83.3) | 65.2% (59.2-70.8) |
+| App rule: accuracy | 93.2% (92.5-93.8) | 93.0% (92.3-93.7) |
+| App rule: false alarms / missed | 91 / 273 | 98 / 274 |
+
+Phase 2 rule: remove copies, and keep same-grain cells together in one split, before training new models.
+
 ## TODO (not measured yet)
-- End-to-end Pi frame rate with camera capture + preprocessing + report.
-- Camera capture on the Pi (cable problem being fixed).
-- Demo video, GitHub repo link.
+- Re-split without copies, same-grain cells kept together, then retrain (Phase 2).
+- No-network (offline) test on the Pi.
+- Long run (camera + Llama) on the Pi: speed, memory, temperature.

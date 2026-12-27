@@ -4,7 +4,7 @@ Arm Bharat AI-SoC Challenge 2026-27, problem statement PS5: *Real-time industria
 
 **Demo video:** https://drive.google.com/file/d/1EX1ci5akcCfGneSNC4i1A7nLsg_3FYG2/view?usp=drivesdk
 
-An edge AI assistant that looks at an electroluminescence (EL) image of a solar cell, decides whether it is defective, names the defect type(s), and produces a health report (fault type, severity, suggested action). Everything runs on-device, CPU-only, on a Raspberry Pi 5 (4 GB, no accelerator), with no cloud.
+An edge AI assistant that looks at an electroluminescence (EL) image of a solar cell, decides whether it is defective, names the defect type(s), and produces a health report (fault type, severity, suggested action). Everything runs on-device, CPU-only, on a Raspberry Pi 5 (4 GB, no accelerator). Nothing is sent to a cloud service by design (a no-network test is listed under "Known limitations" until it is done).
 
 It is two pipelines on one board:
 - **Pipeline A, vision (ONNX Runtime):** a MobileNetV3-Small classifier finds the defect types. We compare an FP32 model with an INT8-quantised model.
@@ -21,18 +21,29 @@ Test split: 5,500 cells never used for training or threshold tuning (4,000 defec
 
 | | FP32 | INT8 |
 |---|---|---|
-| Defective-vs-good accuracy | 93.1% | 93.2% |
+| Defective-vs-good accuracy (95% CI) | 93.1% (92.4-93.8) | 93.2% (92.5-93.9) |
+| Balanced accuracy (test split is 73% defective) | 94.0% | 93.5% |
 | AUC | 0.980 | 0.975 |
-| False alarms (of 1,500 good) | 60 (4.0%) | 88 (5.9%) |
+| False alarms (of 1,500 good) | 60 (4.0%, CI 3.1-5.1) | 88 (5.9%, CI 4.8-7.2) |
 | Missed (of 4,000 defective) | 318 (8.0%) | 285 (7.1%) |
+| Crack recall (of 491) | 48.7% (CI 44.3-53.1) | 36.5% (CI 32.3-40.8) |
+| Thick-line recall (of 257) | 78.2% (CI 72.8-82.8) | 65.0% (CI 59.0-70.6) |
 | Model size | 5.83 MB | 1.77 MB |
 | Raspberry Pi 5 latency, 4 threads | 14.8 ms (67 FPS) | 11.4 ms (87 FPS) |
 | Raspberry Pi 5 latency, 1 thread | 29.3 ms (34 FPS) | 16.0 ms (62 FPS) |
 | Process RAM on the Pi | 290 MB | 289 MB |
 
-Latency is model inference only (no camera capture or drawing). Per-class results, the dataset splits and notes are in `results_summary.md`.
+Latency is model inference only (no camera capture or drawing). Per-class results, the dataset splits and notes are in `results_summary.md`. CIs are Wilson 95% intervals (`report_metrics.py`).
 
-Weak spots (be aware): `crack` (F1 0.52 FP32 / 0.41 INT8) and `thick_line` (0.72 / 0.70). The `other` group has only 16 training images, so its scores are not meaningful.
+**Overlap between test and training data (checked with `confirm_twins.py`):**
+- **Copies:** 159 of the 5,500 test cells (2.9%) are nearly the same image as a train/validation cell. The model gets all 159 right. Without them (5,341 cells) accuracy is **92.9% FP32 / 93.0% INT8**, false alarms 4.0% / 5.9%, crack recall 47.7% / 35.0%. These are the figures to quote.
+- **Same crystal grain:** about half of the test cells (2,673) share a grain pattern with a train/validation cell, but their finger lines, smudges and often their labels differ. We believe these are different cells cut from neighbouring wafers of one silicon block. We see no sign that this raises the score: accuracy is 92.5% (INT8) on the matched cells and 93.9% on the rest. The two groups contain different defect mixes, so this comparison is not proof.
+
+**INT8 vs FP32, stated precisely:** INT8 matches FP32 on the pass/fail decision, but it is clearly worse on the hard classes: crack recall drops from 48.7% to 36.5% and thick-line from 78.2% to 65.0%, and the confidence intervals do not overlap. FP32 still runs at 14.8 ms (67 FPS) on the Pi, so speed does not force INT8; Phase 2 reports both and picks per use case.
+
+**Which decision the numbers describe:** the table scores the model's DEFECTIVE output. The app calls a cell defective if that output **or any defect-type output** passes its threshold. On the full test split the app rule gives INT8 93.2% (98 false alarms, 274 missed) and FP32 93.4% (91 false alarms, 273 missed).
+
+Weak spots (be aware): `crack` (F1 0.52 FP32 / 0.41 INT8) and `thick_line` (0.72 / 0.70). The `other` group has only 16 training images, so its scores are not meaningful. `short_circuit` and `dislocation` reach recall 1.0 because these defects are large and obvious in EL (a short-circuited cell is almost completely dark); they are not evidence that the model is perfect.
 
 ## AI advisory results (measured on the Pi 5, Llama 3.2 1B Instruct SpinQuant INT4, ExecuTorch, CPU)
 | Measure | Value |
@@ -92,7 +103,11 @@ Dataset: download PVEL-AD (see "Data" below) and extract so the folder `.../PVEL
     python eval_pvel.py --data data/pvel_test                # FP32 PyTorch test results
     python export_onnx.py --data data/pvel_test --calib data/pvel
     python quantize_sweep.py --val data/pvel --test data/pvel_test    # builds the INT8 model + thresholds
-    python eval_onnx.py --data data/pvel_test --bundle pi_bundle      # FP32 vs INT8 on the full test split
+    python eval_onnx.py --data data/pvel_test --bundle pi_bundle --save-probs   # FP32 vs INT8 on the full test split
+    python report_metrics.py --probs models/probs_pvel_int8.npy --thr pi_bundle/thresholds_int8.json
+    python report_metrics.py --probs models/probs_pvel_fp32.npy --thr models/pvel_thresholds.json
+    python audit_data.py --train data/pvel --test data/pvel_test            # leakage and shortcut checks
+    python confirm_twins.py --train data/pvel --test data/pvel_test         # copies and same-grain cells
 
 ## Run on the Raspberry Pi 5
 Copy the `pi_bundle` folder to the Pi (`scp -r pi_bundle <user>@<pi>:~/`), then on the Pi:
@@ -103,7 +118,7 @@ Copy the `pi_bundle` folder to the Pi (`scp -r pi_bundle <user>@<pi>:~/`), then 
     cd ~/pi_bundle
     python pi_check.py                                              # health, camera and runtime check
     python bench_onnx.py --models pvel_fp32.onnx pvel_int8.onnx --threads 4 --tag pi5
-    python pvel_app.py --app --serve 8000 --smooth 3                # dashboard buttons: Camera / Demo cells / Upload image
+    python pvel_app.py --app --serve 8000 --smooth 3                # dashboard buttons: Camera / Demo cells / Upload image (--smooth: live camera only)
     python pvel_app.py --demo --serve 8000                          # bundled test cells, results page on port 8000
     python pvel_app.py --camera --serve 8000                        # live camera (see the note below)
     bash install_autostart.sh                                       # optional: start the app at every boot (service el-inspect)
@@ -112,8 +127,18 @@ Open `http://<pi>.local:8000` on another device to see the live result page.
 
 **Important limitation:** a standard Raspberry Pi camera cannot capture real EL (that needs a near-infrared camera and a forward-biased cell). In `--camera` mode the camera photographs an EL image shown on a screen or print. This demonstrates the edge pipeline, not a real EL capture station.
 
+## Corrections since the Phase 1 submission
+- **Smoothing bug (fixed).** In Phase 1, `--smooth 3` (used by the run command and the autostart service) averaged scores across *different* demo cells and uploads. Replaying the app's demo order on the 300 bundled cells: 61-64% agreement with the bug, 95.3% without. Smoothing now applies to consecutive live-camera frames only. The published accuracy tables were never affected (they come from `eval_pvel.py` / `eval_onnx.py`), but the dashboard's "agrees with truth" counter was, so do not quote Phase 1 dashboard figures.
+- **INT8 wording.** "INT8 keeps accuracy" was true for pass/fail only; see the per-class lines above.
+- **Evaluation vs app rule.** The tables score one output; the app combines all outputs (see above).
+- **Data preparation.** `prep_pvel.py` used to label an official test image with no XML as defect-free. It now skips it (our Phase 1 split had none: all 4,000 sampled images had XML, so the numbers do not change).
+- **Checks added.** `confirm_twins.py` looks for copies and same-grain cells across the splits (see above). `audit_data.py` checks for a "source shortcut" (good and defective cells come from different PVEL-AD folders): simple image statistics separate good from finger-only cells only weakly (AUC 0.63 on 3,000 test cells, chance is 0.5), so we found no strong shortcut. Its fingerprint-based duplicate count is only a rough first pass and must not be quoted.
+
 ## Known limitations
-- No defect location: the model classifies the whole cell, so the app does not draw boxes.
+- No defect location: the model classifies the whole cell, so the app does not draw boxes (a detector trained on the PVEL-AD boxes is Phase 2 work).
+- One train/validation/test split and one training run; no cross-validation yet. We give confidence intervals instead of a single number.
+- Defect-free test cells come from a different PVEL-AD folder than the defective ones (the official test split has no good cells).
+- Offline operation is by design but not yet verified with the network switched off.
 - The camera shows an EL image on a screen; non-EL scenes are out of distribution and are shown as defective.
 - INT8 misses some defects (about 7% of defective cells in the test split).
 - The 1B advisor can be vague or occasionally wrong; the dashboard labels its source and keeps the rule-based action beside it.
@@ -127,6 +152,9 @@ Open `http://<pi>.local:8000` on another device to see the live result page.
 - `llama_selftest.py`: runs 5 fixed cases through the advisor on the Pi
 - `install_autostart.sh`: systemd service so the app starts at boot
 - `pi_check.py`: Pi health / camera / runtime check
+- `audit_data.py`: near-duplicate and source-shortcut checks on the prepared splits
+- `report_metrics.py`: confidence intervals, balanced accuracy, confusion matrices, app-rule figures (needs `eval_onnx.py --save-probs`)
+- `confirm_twins.py`: finds copies and same-grain cells between test and train/val, with accuracy per group
 - `pi_bundle/`: models, thresholds and sample for the Pi
 - `results_summary.md`: all measured numbers
 - Earlier experiments (not part of the final system): `train_el.py`, `train_el_mixed.py`, `eval_el_external.py`, `build_demo_pairs.py`, `prep_rgb.py`, `train_rgb.py` (ELPV / Roboflow / Mendeley EL tests and an RGB fault classifier we dropped)

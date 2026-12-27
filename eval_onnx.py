@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--thr", default="models/pvel_thresholds.json")
     ap.add_argument("--out", default="models")
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--save-probs", action="store_true",
+                    help="also save models/probs_<model>.npy (per-image scores) for report_metrics.py")
     a = ap.parse_args()
 
     d, b = Path(a.data), Path(a.bundle)
@@ -67,6 +69,9 @@ def main():
               f" | missed {ms} of {nd} defective ({100*ms/max(nd,1):.1f}%)")
         rows["defective_vs_good"] = {"accuracy": acc, "false_alarms": fa, "n_good": ng, "missed": ms, "n_defective": nd}
         (Path(a.out) / f"onnx_eval_{Path(m).stem}.json").write_text(json.dumps(rows, indent=2))
+        if a.save_probs:
+            np.save(Path(a.out) / f"probs_{Path(m).stem}.npy", P)
+            np.save(Path(a.out) / "probs_labels.npy", Y8)
 
 
 if __name__ == "__main__":
