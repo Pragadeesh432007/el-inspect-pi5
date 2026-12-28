@@ -4,7 +4,7 @@ Arm Bharat AI-SoC Challenge 2026-27, problem statement PS5: *Real-time industria
 
 **Demo video:** https://drive.google.com/file/d/1EX1ci5akcCfGneSNC4i1A7nLsg_3FYG2/view?usp=drivesdk
 
-An edge AI assistant that looks at an electroluminescence (EL) image of a solar cell, decides whether it is defective, names the defect type(s), and produces a health report (fault type, severity, suggested action). Everything runs on-device, CPU-only, on a Raspberry Pi 5 (4 GB, no accelerator). Nothing is sent to a cloud service by design (a no-network test is listed under "Known limitations" until it is done).
+An edge AI assistant that looks at an electroluminescence (EL) image of a solar cell, decides whether it is defective, names the defect type(s), and produces a health report (fault type, severity, suggested action). Everything runs on-device, CPU-only, on a Raspberry Pi 5 (4 GB, no accelerator). Nothing is sent to a cloud service: inspection and the Llama advisory were run on the Pi with no network available (28 Dec 2026).
 
 It is two pipelines on one board:
 - **Pipeline A, vision (ONNX Runtime):** a MobileNetV3-Small classifier finds the defect types. We compare an FP32 model with an INT8-quantised model.
@@ -15,6 +15,9 @@ Rules, not Llama, decide pass/fail and severity (Low / Medium / High). Llama onl
 Built with Llama.
 
 Team: Pragadeesh and teammate, PSG Institute of Technology and Applied Research, Coimbatore.
+
+## Phase 2 app (v2)
+`el_inspect_v2/` holds the current app: approximate defect boxes, dead-area measurement, operator and process alerts, a "No cell in view" check and safer Llama prompts. It uses the same trained model as Phase 1. See `el_inspect_v2/README_PHASE2.md` for how to run it and what was measured on the Pi. `pi_bundle/` is kept as the Phase 1 version.
 
 ## Results (measured)
 Test split: 5,500 cells never used for training or threshold tuning (4,000 defective from the official PVEL-AD test split + 1,500 defect-free cells).
@@ -135,16 +138,19 @@ Open `http://<pi>.local:8000` on another device to see the live result page.
 - **Checks added.** `confirm_twins.py` looks for copies and same-grain cells across the splits (see above). `audit_data.py` checks for a "source shortcut" (good and defective cells come from different PVEL-AD folders): simple image statistics separate good from finger-only cells only weakly (AUC 0.63 on 3,000 test cells, chance is 0.5), so we found no strong shortcut. Its fingerprint-based duplicate count is only a rough first pass and must not be quoted.
 
 ## Known limitations
-- No defect location: the model classifies the whole cell, so the app does not draw boxes (a detector trained on the PVEL-AD boxes is Phase 2 work).
+- No trained defect detector yet: the Phase 1 app draws no boxes, and the v2 app draws approximate ones from the model's own heatmap (no IoU/mAP). A detector trained on the PVEL-AD boxes is Phase 2 work.
+- Photographs are harder than files. On about 1,000 test cells (INT8, app rule, near-black cells left out): original files 92.5% correct, simulated straight-on photo 87.5%. With strong simulated tilt, glare and blur (about 1,900 cells): 76.5%.
 - One train/validation/test split and one training run; no cross-validation yet. We give confidence intervals instead of a single number.
 - Defect-free test cells come from a different PVEL-AD folder than the defective ones (the official test split has no good cells).
-- Offline operation is by design but not yet verified with the network switched off.
+- The no-network test covered inspection and Llama. The dashboard needs a local network to be opened from another device (no internet), and the camera was not part of that test.
 - The camera shows an EL image on a screen; non-EL scenes are out of distribution and are shown as defective.
 - INT8 misses some defects (about 7% of defective cells in the test split).
 - The 1B advisor can be vague or occasionally wrong; the dashboard labels its source and keeps the rule-based action beside it.
 - Only 4 GB RAM: Llama needs about 1.6 GB while running, which fits next to the vision app (swap stayed at 0 in our tests).
 
 ## Files
+- `el_inspect_v2/`: the Phase 2 app
+- `train_cell_gate.py`: trains the "No cell in view" check used by v2
 - `prep_pvel.py`, `train_pvel.py`, `eval_pvel.py`: data preparation, training, evaluation (PyTorch)
 - `export_onnx.py`, `quantize_sweep.py`, `eval_onnx.py`, `bench_onnx.py`: ONNX export, INT8 quantisation, evaluation, benchmark
 - `pvel_app.py`: the inspection assistant (health report, results page)
