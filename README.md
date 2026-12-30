@@ -178,11 +178,11 @@ These describe the Phase 1 model unless v3 is named.
 - Only 4 GB RAM: Llama needs about 1.6 GB while running, which fits next to the vision app (swap stayed at 0 in our tests).
 
 ## Files
-- `el_inspect_v3/`: the current app (demo cells not included, see `make_extras_v3.py`)
+- `el_inspect_v3/`: the current app
 - `prep_v2.py`, `train_v2.py`, `export_v2.py`: Phase 2 data set, training, ONNX export and INT8
 - `eval_v2.py`, `eval_boxes.py`: Phase 2 test results and box scores (`models/v2/test_results.json`, `test_boxes_result.json`)
 - `train_cell_finder.py`: trains the network that finds the cell in the camera frame
-- `make_extras_v3.py`: builds the demo cells and background photos that are not in the repository
+- `make_extras_v3.py`: builds the v3 demo cells and background photos from your own copy of the data
 - `el_inspect_v2/`: the earlier Phase 2 app with the Phase 1 model
 - `train_cell_gate.py`: trains the "No cell in view" check used by v2
 - `prep_pvel.py`, `train_pvel.py`, `eval_pvel.py`: data preparation, training, evaluation (PyTorch)
@@ -200,7 +200,7 @@ These describe the Phase 1 model unless v3 is named.
 - Earlier experiments (not part of the final system): `train_el.py`, `train_el_mixed.py`, `eval_el_external.py`, `build_demo_pairs.py`, `prep_rgb.py`, `train_rgb.py` (ELPV / Roboflow / Mendeley EL tests and an RGB fault classifier we dropped)
 
 ## Data and credits
-- PVEL-AD: B. Su, Z. Zhou, H. Chen, "PVEL-AD: A Large-Scale Open-World Dataset for Photovoltaic Cell Anomaly Detection", IEEE Transactions on Industrial Informatics, 2023, DOI 10.1109/TII.2022.3162846. Check the dataset's own terms before reuse. **The dataset is not included in this repository**; the v1 and v2 app folders contain 300 small demo cells made from it.
+- PVEL-AD: B. Su, Z. Zhou, H. Chen, "PVEL-AD: A Large-Scale Open-World Dataset for Photovoltaic Cell Anomaly Detection", IEEE Transactions on Industrial Informatics, 2023, DOI 10.1109/TII.2022.3162846. Check the dataset's own terms before reuse. **The dataset and the demo cells made from it are not included in this repository.** Request PVEL-AD from its authors (https://github.com/binyisu/PVEL-AD). Without demo cells the camera and "Upload image" still work; "Demo cells" does not. A few example pictures in `report_figs/` illustrate the defect types.
 - MobileNetV3: A. Howard et al., "Searching for MobileNetV3", ICCV 2019. Pretrained ImageNet weights from torchvision.
 - ONNX Runtime and PyTorch are used under their own licences.
 - **Built with Llama.** Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved. We use the community ExecuTorch export `executorch-community/Llama-3.2-1B-Instruct-SpinQuant_INT4_EO8-ET` and the ExecuTorch runtime (see their own licences).
