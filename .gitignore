@@ -37,3 +37,5 @@ models/probs_*.npy
 audit_duplicates.json
 confirm_twins.json
 twins_*
+pi_bundle/sample_x.npy
+el_inspect_v2/sample_x.npy
