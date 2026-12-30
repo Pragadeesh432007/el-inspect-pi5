@@ -23,3 +23,17 @@ bench_*.json
 *.pte
 advisory_log.jsonl
 *.mp4
+
+# Phase 2: files with data set pictures, backups, large intermediate files
+el_inspect_v3/samples_640.npz
+pi_v2/
+camera_test/
+camera_test_v3/
+backups_28dec/
+models/v2/last.pt
+models/v2/test_boxes_pred.json
+models/v2/*.npy
+models/probs_*.npy
+audit_duplicates.json
+confirm_twins.json
+twins_*

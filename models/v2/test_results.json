@@ -1,0 +1,822 @@
+{
+  "ALL TEST CELLS": {
+    "Phase 1 FP32": {
+      "output": {
+        "accuracy": "92.9% (92.2-93.6)",
+        "balanced": 93.9,
+        "false_alarms": [
+          60,
+          1499
+        ],
+        "missed": [
+          318,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "93.2% (92.5-93.8)",
+        "balanced": 93.4,
+        "false_alarms": [
+          91,
+          1499
+        ],
+        "missed": [
+          273,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "47.7% (43.2-52.2)",
+        "precision": 0.559,
+        "F1": 0.515
+      },
+      "finger": {
+        "recall": "88.8% (87.5-90.0)",
+        "precision": 0.957,
+        "F1": 0.921
+      },
+      "black_core": {
+        "recall": "90.1% (87.7-92.0)",
+        "precision": 0.989,
+        "F1": 0.943
+      },
+      "thick_line": {
+        "recall": "78.7% (73.2-83.3)",
+        "precision": 0.668,
+        "F1": 0.722
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.868,
+        "F1": 0.93
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.923,
+        "F1": 0.96
+      },
+      "other": {
+        "recall": "0.0% (0.0-49.0)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "4/45",
+        "60-100": "48/154",
+        "100-150": "64/130",
+        "150-250": "51/75",
+        "250-2000": "59/70"
+      }
+    },
+    "Phase 1 INT8": {
+      "output": {
+        "accuracy": "93.0% (92.3-93.7)",
+        "balanced": 93.4,
+        "false_alarms": [
+          88,
+          1499
+        ],
+        "missed": [
+          285,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "93.0% (92.3-93.7)",
+        "balanced": 93.2,
+        "false_alarms": [
+          98,
+          1499
+        ],
+        "missed": [
+          274,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "35.0% (30.9-39.4)",
+        "precision": 0.469,
+        "F1": 0.401
+      },
+      "finger": {
+        "recall": "89.2% (87.9-90.3)",
+        "precision": 0.952,
+        "F1": 0.921
+      },
+      "black_core": {
+        "recall": "89.0% (86.5-91.0)",
+        "precision": 0.855,
+        "F1": 0.872
+      },
+      "thick_line": {
+        "recall": "65.2% (59.2-70.8)",
+        "precision": 0.764,
+        "F1": 0.704
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.792,
+        "F1": 0.884
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.973,
+        "F1": 0.986
+      },
+      "other": {
+        "recall": "0.0% (0.0-49.0)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "1/45",
+        "60-100": "28/154",
+        "100-150": "37/130",
+        "150-250": "42/75",
+        "250-2000": "58/70"
+      }
+    },
+    "new FP32": {
+      "output": {
+        "accuracy": "98.4% (98.0-98.7)",
+        "balanced": 98.1,
+        "false_alarms": [
+          36,
+          1499
+        ],
+        "missed": [
+          51,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "98.3% (97.9-98.6)",
+        "balanced": 97.9,
+        "false_alarms": [
+          44,
+          1499
+        ],
+        "missed": [
+          47,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "78.1% (74.1-81.6)",
+        "precision": 0.694,
+        "F1": 0.735
+      },
+      "finger": {
+        "recall": "97.1% (96.3-97.7)",
+        "precision": 0.976,
+        "F1": 0.973
+      },
+      "black_core": {
+        "recall": "98.5% (97.3-99.2)",
+        "precision": 0.997,
+        "F1": 0.991
+      },
+      "thick_line": {
+        "recall": "88.9% (84.5-92.2)",
+        "precision": 0.76,
+        "F1": 0.82
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.98,
+        "F1": 0.99
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.973,
+        "F1": 0.986
+      },
+      "other": {
+        "recall": "0.0% (0.0-49.0)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "16/45",
+        "60-100": "101/154",
+        "100-150": "115/130",
+        "150-250": "70/75",
+        "250-2000": "68/70"
+      }
+    },
+    "new INT8": {
+      "output": {
+        "accuracy": "97.9% (97.4-98.2)",
+        "balanced": 97.8,
+        "false_alarms": [
+          35,
+          1499
+        ],
+        "missed": [
+          79,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "97.8% (97.3-98.1)",
+        "balanced": 97.6,
+        "false_alarms": [
+          43,
+          1499
+        ],
+        "missed": [
+          77,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "79.5% (75.7-82.9)",
+        "precision": 0.597,
+        "F1": 0.682
+      },
+      "finger": {
+        "recall": "93.9% (92.8-94.8)",
+        "precision": 0.981,
+        "F1": 0.959
+      },
+      "black_core": {
+        "recall": "98.6% (97.5-99.2)",
+        "precision": 0.996,
+        "F1": 0.991
+      },
+      "thick_line": {
+        "recall": "89.7% (85.4-92.9)",
+        "precision": 0.735,
+        "F1": 0.808
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.976,
+        "F1": 0.988
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.98,
+        "F1": 0.99
+      },
+      "other": {
+        "recall": "25.0% (4.6-69.9)",
+        "precision": 0.2,
+        "F1": 0.222
+      },
+      "cracks_by_length": {
+        "1-60": "17/45",
+        "60-100": "108/154",
+        "100-150": "114/130",
+        "150-250": "70/75",
+        "250-2000": "68/70"
+      }
+    },
+    "new FP32, photo": {
+      "output": {
+        "accuracy": "97.7% (97.2-98.0)",
+        "balanced": 97.1,
+        "false_alarms": [
+          61,
+          1499
+        ],
+        "missed": [
+          64,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "97.5% (97.0-97.8)",
+        "balanced": 96.7,
+        "false_alarms": [
+          74,
+          1499
+        ],
+        "missed": [
+          62,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "75.5% (71.5-79.2)",
+        "precision": 0.649,
+        "F1": 0.698
+      },
+      "finger": {
+        "recall": "96.0% (95.2-96.7)",
+        "precision": 0.976,
+        "F1": 0.968
+      },
+      "black_core": {
+        "recall": "97.4% (95.9-98.3)",
+        "precision": 0.999,
+        "F1": 0.986
+      },
+      "thick_line": {
+        "recall": "88.1% (83.6-91.6)",
+        "precision": 0.746,
+        "F1": 0.808
+      },
+      "short_circuit": {
+        "recall": "99.6% (97.7-99.9)",
+        "precision": 0.972,
+        "F1": 0.984
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.966,
+        "F1": 0.983
+      },
+      "other": {
+        "recall": "25.0% (4.6-69.9)",
+        "precision": 0.333,
+        "F1": 0.286
+      },
+      "cracks_by_length": {
+        "1-60": "12/45",
+        "60-100": "97/154",
+        "100-150": "113/130",
+        "150-250": "69/75",
+        "250-2000": "67/70"
+      }
+    },
+    "new INT8, photo": {
+      "output": {
+        "accuracy": "96.7% (96.2-97.2)",
+        "balanced": 96.4,
+        "false_alarms": [
+          63,
+          1499
+        ],
+        "missed": [
+          112,
+          3837
+        ]
+      },
+      "app rule": {
+        "accuracy": "96.7% (96.2-97.1)",
+        "balanced": 96.3,
+        "false_alarms": [
+          68,
+          1499
+        ],
+        "missed": [
+          108,
+          3837
+        ]
+      },
+      "crack": {
+        "recall": "75.9% (71.9-79.6)",
+        "precision": 0.573,
+        "F1": 0.653
+      },
+      "finger": {
+        "recall": "91.3% (90.1-92.3)",
+        "precision": 0.98,
+        "F1": 0.945
+      },
+      "black_core": {
+        "recall": "98.2% (97.0-98.9)",
+        "precision": 0.993,
+        "F1": 0.988
+      },
+      "thick_line": {
+        "recall": "83.8% (78.8-87.8)",
+        "precision": 0.693,
+        "F1": 0.758
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.961,
+        "F1": 0.98
+      },
+      "dislocation": {
+        "recall": "100.0% (97.4-100.0)",
+        "precision": 0.966,
+        "F1": 0.983
+      },
+      "other": {
+        "recall": "25.0% (4.6-69.9)",
+        "precision": 0.333,
+        "F1": 0.286
+      },
+      "cracks_by_length": {
+        "1-60": "13/45",
+        "60-100": "96/154",
+        "100-150": "111/130",
+        "150-250": "72/75",
+        "250-2000": "68/70"
+      }
+    }
+  },
+  "ONLY CELLS WITH NO SAME-GRAIN NEIGHBOUR IN TRAINING": {
+    "Phase 1 FP32": {
+      "output": {
+        "accuracy": "94.1% (93.2-94.8)",
+        "balanced": 94.9,
+        "false_alarms": [
+          30,
+          868
+        ],
+        "missed": [
+          162,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "94.2% (93.3-95.0)",
+        "balanced": 94.5,
+        "false_alarms": [
+          43,
+          868
+        ],
+        "missed": [
+          145,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "50.3% (42.5-58.1)",
+        "precision": 0.367,
+        "F1": 0.424
+      },
+      "finger": {
+        "recall": "86.1% (84.0-88.0)",
+        "precision": 0.963,
+        "F1": 0.909
+      },
+      "black_core": {
+        "recall": "90.2% (87.8-92.2)",
+        "precision": 0.992,
+        "F1": 0.945
+      },
+      "thick_line": {
+        "recall": "73.5% (64.0-81.2)",
+        "precision": 0.621,
+        "F1": 0.673
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.868,
+        "F1": 0.93
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.932,
+        "F1": 0.965
+      },
+      "other": {
+        "recall": "0.0% (0.0-65.8)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "0/8",
+        "60-100": "9/37",
+        "100-150": "12/32",
+        "150-250": "22/33",
+        "250-2000": "34/43"
+      }
+    },
+    "Phase 1 INT8": {
+      "output": {
+        "accuracy": "94.0% (93.2-94.8)",
+        "balanced": 94.3,
+        "false_alarms": [
+          44,
+          868
+        ],
+        "missed": [
+          149,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "94.0% (93.1-94.8)",
+        "balanced": 94.0,
+        "false_alarms": [
+          51,
+          868
+        ],
+        "missed": [
+          143,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "44.4% (36.8-52.4)",
+        "precision": 0.283,
+        "F1": 0.346
+      },
+      "finger": {
+        "recall": "86.1% (84.0-88.0)",
+        "precision": 0.957,
+        "F1": 0.906
+      },
+      "black_core": {
+        "recall": "89.1% (86.6-91.2)",
+        "precision": 0.861,
+        "F1": 0.876
+      },
+      "thick_line": {
+        "recall": "56.1% (46.3-65.5)",
+        "precision": 0.696,
+        "F1": 0.621
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.792,
+        "F1": 0.884
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.986,
+        "F1": 0.993
+      },
+      "other": {
+        "recall": "0.0% (0.0-65.8)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "0/8",
+        "60-100": "7/37",
+        "100-150": "7/32",
+        "150-250": "19/33",
+        "250-2000": "35/43"
+      }
+    },
+    "new FP32": {
+      "output": {
+        "accuracy": "98.7% (98.3-99.1)",
+        "balanced": 98.6,
+        "false_alarms": [
+          14,
+          868
+        ],
+        "missed": [
+          27,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "98.6% (98.2-99.0)",
+        "balanced": 98.5,
+        "false_alarms": [
+          17,
+          868
+        ],
+        "missed": [
+          27,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "78.4% (71.3-84.2)",
+        "precision": 0.698,
+        "F1": 0.738
+      },
+      "finger": {
+        "recall": "97.0% (95.8-97.8)",
+        "precision": 0.966,
+        "F1": 0.968
+      },
+      "black_core": {
+        "recall": "98.6% (97.5-99.2)",
+        "precision": 0.997,
+        "F1": 0.992
+      },
+      "thick_line": {
+        "recall": "82.7% (74.0-88.9)",
+        "precision": 0.704,
+        "F1": 0.761
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.98,
+        "F1": 0.99
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.986,
+        "F1": 0.993
+      },
+      "other": {
+        "recall": "0.0% (0.0-65.8)",
+        "precision": 0.0,
+        "F1": 0.0
+      },
+      "cracks_by_length": {
+        "1-60": "3/8",
+        "60-100": "21/37",
+        "100-150": "25/32",
+        "150-250": "29/33",
+        "250-2000": "42/43"
+      }
+    },
+    "new INT8": {
+      "output": {
+        "accuracy": "98.2% (97.7-98.6)",
+        "balanced": 98.3,
+        "false_alarms": [
+          13,
+          868
+        ],
+        "missed": [
+          46,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "98.2% (97.7-98.6)",
+        "balanced": 98.2,
+        "false_alarms": [
+          14,
+          868
+        ],
+        "missed": [
+          45,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "77.8% (70.6-83.6)",
+        "precision": 0.575,
+        "F1": 0.661
+      },
+      "finger": {
+        "recall": "93.4% (91.9-94.7)",
+        "precision": 0.973,
+        "F1": 0.953
+      },
+      "black_core": {
+        "recall": "98.8% (97.7-99.3)",
+        "precision": 0.996,
+        "F1": 0.992
+      },
+      "thick_line": {
+        "recall": "85.7% (77.4-91.3)",
+        "precision": 0.667,
+        "F1": 0.75
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.976,
+        "F1": 0.988
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.993,
+        "F1": 0.996
+      },
+      "other": {
+        "recall": "50.0% (9.5-90.5)",
+        "precision": 0.2,
+        "F1": 0.286
+      },
+      "cracks_by_length": {
+        "1-60": "3/8",
+        "60-100": "21/37",
+        "100-150": "24/32",
+        "150-250": "29/33",
+        "250-2000": "42/43"
+      }
+    },
+    "new FP32, photo": {
+      "output": {
+        "accuracy": "98.2% (97.7-98.6)",
+        "balanced": 98.0,
+        "false_alarms": [
+          21,
+          868
+        ],
+        "missed": [
+          37,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "98.0% (97.5-98.5)",
+        "balanced": 97.6,
+        "false_alarms": [
+          28,
+          868
+        ],
+        "missed": [
+          36,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "71.9% (64.3-78.4)",
+        "precision": 0.647,
+        "F1": 0.681
+      },
+      "finger": {
+        "recall": "95.3% (94.0-96.4)",
+        "precision": 0.965,
+        "F1": 0.959
+      },
+      "black_core": {
+        "recall": "97.5% (96.1-98.4)",
+        "precision": 0.999,
+        "F1": 0.987
+      },
+      "thick_line": {
+        "recall": "86.7% (78.6-92.1)",
+        "precision": 0.702,
+        "F1": 0.776
+      },
+      "short_circuit": {
+        "recall": "99.6% (97.7-99.9)",
+        "precision": 0.972,
+        "F1": 0.984
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.979,
+        "F1": 0.989
+      },
+      "other": {
+        "recall": "50.0% (9.5-90.5)",
+        "precision": 0.333,
+        "F1": 0.4
+      },
+      "cracks_by_length": {
+        "1-60": "2/8",
+        "60-100": "15/37",
+        "100-150": "23/32",
+        "150-250": "29/33",
+        "250-2000": "41/43"
+      }
+    },
+    "new INT8, photo": {
+      "output": {
+        "accuracy": "97.0% (96.4-97.5)",
+        "balanced": 96.8,
+        "false_alarms": [
+          31,
+          868
+        ],
+        "missed": [
+          66,
+          2372
+        ]
+      },
+      "app rule": {
+        "accuracy": "97.0% (96.4-97.6)",
+        "balanced": 96.8,
+        "false_alarms": [
+          32,
+          868
+        ],
+        "missed": [
+          64,
+          2372
+        ]
+      },
+      "crack": {
+        "recall": "73.9% (66.4-80.2)",
+        "precision": 0.518,
+        "F1": 0.609
+      },
+      "finger": {
+        "recall": "89.8% (87.9-91.4)",
+        "precision": 0.974,
+        "F1": 0.934
+      },
+      "black_core": {
+        "recall": "98.3% (97.1-99.0)",
+        "precision": 0.993,
+        "F1": 0.988
+      },
+      "thick_line": {
+        "recall": "79.6% (70.6-86.4)",
+        "precision": 0.624,
+        "F1": 0.7
+      },
+      "short_circuit": {
+        "recall": "100.0% (98.4-100.0)",
+        "precision": 0.961,
+        "F1": 0.98
+      },
+      "dislocation": {
+        "recall": "100.0% (97.3-100.0)",
+        "precision": 0.979,
+        "F1": 0.989
+      },
+      "other": {
+        "recall": "50.0% (9.5-90.5)",
+        "precision": 0.333,
+        "F1": 0.4
+      },
+      "cracks_by_length": {
+        "1-60": "3/8",
+        "60-100": "15/37",
+        "100-150": "22/32",
+        "150-250": "31/33",
+        "250-2000": "42/43"
+      }
+    }
+  }
+}

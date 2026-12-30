@@ -1,0 +1,136 @@
+{
+  "all test cells": {
+    "crack": {
+      "labels": 571,
+      "AP50": 0.326,
+      "AP30": 0.571,
+      "located": [
+        334,
+        370
+      ]
+    },
+    "finger": {
+      "labels": 4468,
+      "AP50": 0.691,
+      "AP30": 0.803,
+      "located": [
+        2317,
+        2345
+      ]
+    },
+    "black_core": {
+      "labels": 733,
+      "AP50": 0.96,
+      "AP30": 0.972,
+      "located": [
+        713,
+        714
+      ]
+    },
+    "thick_line": {
+      "labels": 326,
+      "AP50": 0.51,
+      "AP30": 0.694,
+      "located": [
+        218,
+        225
+      ]
+    },
+    "short_circuit": {
+      "labels": 244,
+      "AP50": 1.0,
+      "AP30": 1.0,
+      "located": [
+        244,
+        244
+      ]
+    },
+    "dislocation": {
+      "labels": 449,
+      "AP50": 0.922,
+      "AP30": 0.969,
+      "located": [
+        143,
+        144
+      ]
+    },
+    "other": {
+      "labels": 4,
+      "AP50": 0.0,
+      "AP30": 0.0,
+      "located": [
+        0,
+        0
+      ]
+    },
+    "mAP50": 0.63,
+    "mAP30": 0.716
+  },
+  "no same-grain neighbour in training": {
+    "crack": {
+      "labels": 177,
+      "AP50": 0.376,
+      "AP30": 0.556,
+      "located": [
+        105,
+        120
+      ]
+    },
+    "finger": {
+      "labels": 2079,
+      "AP50": 0.675,
+      "AP30": 0.797,
+      "located": [
+        1105,
+        1122
+      ]
+    },
+    "black_core": {
+      "labels": 732,
+      "AP50": 0.962,
+      "AP30": 0.973,
+      "located": [
+        713,
+        714
+      ]
+    },
+    "thick_line": {
+      "labels": 122,
+      "AP50": 0.441,
+      "AP30": 0.633,
+      "located": [
+        80,
+        81
+      ]
+    },
+    "short_circuit": {
+      "labels": 244,
+      "AP50": 1.0,
+      "AP30": 1.0,
+      "located": [
+        244,
+        244
+      ]
+    },
+    "dislocation": {
+      "labels": 428,
+      "AP50": 0.939,
+      "AP30": 0.984,
+      "located": [
+        137,
+        138
+      ]
+    },
+    "other": {
+      "labels": 2,
+      "AP50": 0.0,
+      "AP30": 0.0,
+      "located": [
+        0,
+        0
+      ]
+    },
+    "mAP50": 0.628,
+    "mAP30": 0.706
+  }
+}
