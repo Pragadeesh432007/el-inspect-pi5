@@ -14,6 +14,7 @@ When happy with it: `bash install_autostart.sh` points the autostart service her
 | Model | MobileNetV3-Small, 384 px, INT8 | MobileNetV3-Small + defect map, 640 px, FP32 |
 | Boxes | one rough box per type, from the heatmap | one box per defect spot, from a map trained on the labelled boxes |
 | Training images | plain | half of them with camera effects |
+| Black core severity | Medium under 25% dead area, otherwise High | always High |
 | Demo cells | 300 | 295 (5 copies of other cells left out), at 640 px |
 
 FP32 is used because INT8 is not faster for this model on the Pi 5 (median 46.9 ms and 47.5 ms, 40 cells) and is less accurate.

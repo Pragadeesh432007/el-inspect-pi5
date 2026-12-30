@@ -65,7 +65,6 @@ except ImportError:
 MEAN, STD, SIZE = 0.449, 0.226, 640
 RULE = 384            # the cell-in-view check, dead-area measure and frame check work on a 384 px copy
 LEVELS = ["low", "moderate", "severe"]
-SMALL_DEAD_AREA = 25        # % of the cell; our own engineering limit, agree it with your mentor
 TREND_WINDOW, TREND_COUNT = 10, 4   # same defect in 4 of the last 10 cells -> process alert
 
 # defect type -> (base severity, display name, plain-language meaning)
@@ -233,8 +232,6 @@ def health_report(probs, thr, classes, dead=None, photo=False):
                 "confidence": 1 - probs["DEFECTIVE"]}
     if found:
         base = {c: DEFECTS[c][0] for c in found}
-        if "black_core" in base and dead is not None and dead < SMALL_DEAD_AREA:
-            base["black_core"] = 1                # small dead area: Medium instead of High
         lvl = max(base.values())
         if len(found) >= 3:                       # several different defects -> one level worse
             lvl = min(lvl + 1, 2)

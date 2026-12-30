@@ -1,0 +1,2 @@
+# shell scripts must keep Linux line endings, otherwise they fail on the Pi
+*.sh text eol=lf
